@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sari-Sari Store Inventory Management System for Walled City, Jolo, Sulu</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg-warm: #fef6e4;
+    --bg-card: #ffffff;
+    --nipa: #8b5a2b;
+    --nipa-dark: #6b4420;
+    --mango: #f59e0b;
+    --mango-light: #fbbf24;
+    --tomato: #dc2626;
+    --palay: #16a34a;
+    --sky: #0ea5e9;
+    --plum: #9333ea;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg-warm);
+    color: var(--ink);
+    margin: 0;
+    padding-bottom: 84px;
+    min-height: 100vh;
+  }
+
+  .store-banner {
+    background: repeating-linear-gradient(90deg,
+      var(--mango) 0px, var(--mango) 24px,
+      var(--tomato) 24px, var(--tomato) 48px,
+      var(--palay) 48px, var(--palay) 72px,
+      var(--sky) 72px, var(--sky) 96px);
+    padding: 5px 0;
+  }
+  .store-header {
+    background: linear-gradient(180deg, #fff 0%, #fff8ec 100%);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--nipa);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    box-shadow: 0 4px 20px rgba(139,90,43,0.15);
+  }
+  .store-brand { display: flex; align-items: center; gap: 12px; }
+  .store-brand .icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--mango), var(--tomato));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(245,158,11,0.4);
+    transform: rotate(-4deg);
+  }
+  .store-brand h1 { font-size: 1.05rem; font-weight: 800; margin: 0; color: var(--nipa-dark); line-height: 1.2; }
+  .store-brand small { color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .user-chip {
+    background: linear-gradient(135deg, var(--nipa), var(--nipa-dark));
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .user-chip i { color: var(--mango-light); }
+
+  .storefront { padding: 30px 18px; max-width: 1200px; margin: 0 auto; }
+  .awning {
+    background: repeating-linear-gradient(90deg,
+      var(--tomato) 0px, var(--tomato) 30px,
+      #fff 30px, #fff 60px);
+    border-radius: 8px 8px 0 0;
+    height: 30px;
+    box-shadow: 0 4px 12px rgba(220,38,38,0.25);
+  }
+  .storefront-card {
+    background: var(--bg-card);
+    border-radius: 0 0 20px 20px;
+    padding: 26px 22px;
+    box-shadow: 0 12px 40px rgba(139,90,43,0.18);
+    margin-bottom: 30px;
+  }
+  .storefront-card h2 { color: var(--nipa-dark); font-weight: 800; font-size: 1.4rem; margin-bottom: 8px; line-height: 1.25; }
+  .storefront-card .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tag {
+    background: #fff7ed; color: var(--nipa-dark);
+    padding: 5px 12px; border-radius: 20px;
+    font-size: 0.72rem; font-weight: 600;
+    border: 1px solid #fde68a;
+  }
+
+  .login-panel {
+    background: #fffaf1;
+    border-radius: 16px;
+    padding: 24px 20px;
+    border: 2px dashed var(--mango);
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .login-panel h3 { color: var(--nipa-dark); font-weight: 800; text-align: center; margin-bottom: 4px; font-size: 1.15rem; }
+  .login-panel .sub2 { text-align: center; color: var(--muted); font-size: 0.78rem; margin-bottom: 18px; }
+
+  .role-pill-group {
+    display: flex; gap: 5px; margin-bottom: 16px;
+    background: #fff; padding: 4px; border-radius: 12px;
+    border: 1px solid #fde68a;
+  }
+  .role-pill-group button {
+    flex: 1; padding: 9px 4px; border: none;
+    background: transparent; color: var(--muted);
+    border-radius: 9px; font-weight: 700; font-size: 0.75rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .role-pill-group button.active {
+    background: linear-gradient(135deg, var(--mango), var(--tomato));
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(245,158,11,0.35);
+  }
+
+  .form-control, .form-select {
+    border-radius: 10px; padding: 11px 14px;
+    font-size: 0.9rem; border: 1.5px solid var(--line);
+    margin-bottom: 12px; transition: border-color 0.2s;
+    background: #fff;
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: var(--mango);
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+    background: #fff;
+  }
+  .btn-mango {
+    background: linear-gradient(135deg, var(--mango), var(--tomato));
+    color: #fff; border: none; border-radius: 10px;
+    padding: 12px; width: 100%;
+    font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-mango:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(245,158,11,0.4); color: #fff; }
+
+  .demo-tag {
+    background: #fff7ed; border-left: 4px solid var(--mango);
+    padding: 10px 12px; border-radius: 8px;
+    font-size: 0.75rem; color: var(--nipa-dark);
+    margin-top: 14px; line-height: 1.6;
+  }
+  .demo-tag b { color: var(--tomato); }
+
+  .store-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px; margin-top: 24px;
+  }
+  .store-tile {
+    background: #fff; border-radius: 14px; padding: 18px;
+    border: 2px solid #fef3c7;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .store-tile:hover { transform: translateY(-3px); border-color: var(--mango); }
+  .store-tile::before {
+    content: ''; position: absolute; top: -20px; right: -20px;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: rgba(245,158,11,0.1);
+  }
+  .store-tile i { font-size: 1.6rem; margin-bottom: 10px; display: block; }
+  .store-tile h6 { color: var(--nipa-dark); font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+  .store-tile p { color: var(--muted); font-size: 0.78rem; margin: 0; }
+
+  .app-main { padding: 18px; max-width: 1280px; margin: 0 auto; }
+  .page-title-bar { margin-bottom: 18px; }
+  .page-title-bar h2 {
+    color: var(--nipa-dark); font-weight: 800; font-size: 1.3rem;
+    margin: 0; display: flex; align-items: center; gap: 8px;
+  }
+  .page-title-bar h2 i { color: var(--mango); }
+  .page-title-bar p { color: var(--muted); font-size: 0.83rem; margin: 4px 0 0; }
+
+  .card-sari {
+    background: #fff; border-radius: 14px; padding: 18px;
+    box-shadow: 0 2px 12px rgba(139,90,43,0.08);
+    border: 1px solid #f5ede0;
+    margin-bottom: 16px;
+  }
+  .card-sari h4 {
+    color: var(--nipa-dark); font-size: 0.98rem; font-weight: 800;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    padding-bottom: 10px; border-bottom: 2px dashed #fde68a;
+  }
+  .card-sari h4 i { color: var(--mango); }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .stat-tile-sari {
+    background: #fff; border-radius: 14px; padding: 18px 16px;
+    border-left: 5px solid var(--mango);
+    box-shadow: 0 2px 10px rgba(139,90,43,0.08);
+    transition: transform 0.2s;
+  }
+  .stat-tile-sari:hover { transform: translateY(-3px); }
+  .stat-tile-sari.t-green { border-left-color: var(--palay); }
+  .stat-tile-sari.t-blue { border-left-color: var(--sky); }
+  .stat-tile-sari.t-red { border-left-color: var(--tomato); }
+  .stat-tile-sari.t-purple { border-left-color: var(--plum); }
+  .stat-tile-sari i { font-size: 1.3rem; color: var(--mango); margin-bottom: 6px; }
+  .stat-tile-sari.t-green i { color: var(--palay); }
+  .stat-tile-sari.t-blue i { color: var(--sky); }
+  .stat-tile-sari.t-red i { color: var(--tomato); }
+  .stat-tile-sari.t-purple i { color: var(--plum); }
+  .stat-tile-sari h3 { font-size: 1.6rem; font-weight: 800; color: var(--nipa-dark); margin: 0; }
+  .stat-tile-sari p {
+    color: var(--muted); font-size: 0.72rem; margin: 4px 0 0;
+    text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .product-tile {
+    background: #fff; border-radius: 14px; padding: 14px;
+    border: 2px solid #fef3c7; text-align: center;
+    cursor: pointer; transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .product-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--mango);
+    box-shadow: 0 8px 20px rgba(245,158,11,0.2);
+  }
+  .product-tile .emoji {
+    font-size: 2.2rem; display: block; margin-bottom: 6px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  }
+  .product-tile h6 {
+    color: var(--nipa-dark); font-weight: 700;
+    font-size: 0.85rem; margin-bottom: 4px;
+    min-height: 34px; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .product-tile .price { color: var(--tomato); font-weight: 800; font-size: 0.95rem; }
+  .product-tile .stock { color: var(--muted); font-size: 0.7rem; margin-top: 4px; }
+  .product-tile .badge-low {
+    position: absolute; top: 6px; right: 6px;
+    background: var(--tomato); color: #fff;
+    padding: 2px 7px; border-radius: 10px;
+    font-size: 0.62rem; font-weight: 700;
+  }
+  .product-tile .badge-out {
+    position: absolute; top: 6px; right: 6px;
+    background: var(--ink); color: #fff;
+    padding: 2px 7px; border-radius: 10px;
+    font-size: 0.62rem; font-weight: 700;
+  }
+  .product-tile.out-of-stock { opacity: 0.5; cursor: not-allowed; }
+
+  .pos-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 16px; align-items: start;
+  }
+  .cart-panel {
+    background: #fff; border-radius: 14px;
+    border: 2px solid var(--nipa);
+    position: sticky; top: 90px;
+    max-height: calc(100vh - 180px);
+    display: flex; flex-direction: column;
+  }
+  .cart-header {
+    background: linear-gradient(135deg, var(--nipa), var(--nipa-dark));
+    color: #fff; padding: 14px 16px;
+    border-radius: 12px 12px 0 0;
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 0.9rem;
+  }
+  .cart-header i { color: var(--mango-light); }
+  .cart-items {
+    flex: 1; overflow-y: auto; padding: 12px; max-height: 340px;
+  }
+  .cart-empty {
+    text-align: center; color: var(--muted);
+    font-size: 0.82rem; padding: 40px 12px;
+  }
+  .cart-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px; border-radius: 10px;
+    background: #fffaf1; margin-bottom: 8px;
+    border: 1px solid #fef3c7;
+  }
+  .cart-item .emoji-sm { font-size: 1.4rem; }
+  .cart-item .info { flex: 1; min-width: 0; }
+  .cart-item .info b {
+    display: block; font-size: 0.82rem; color: var(--nipa-dark);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cart-item .info small { color: var(--muted); font-size: 0.72rem; }
+  .cart-item .qty-ctrl { display: flex; align-items: center; gap: 4px; }
+  .cart-item .qty-ctrl button {
+    width: 24px; height: 24px; border-radius: 6px;
+    border: 1px solid var(--mango); background: #fff;
+    color: var(--mango); font-weight: 800; font-size: 0.85rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    padding: 0;
+  }
+  .cart-item .qty-ctrl button:hover { background: var(--mango); color: #fff; }
+  .cart-item .qty-ctrl span {
+    min-width: 20px; text-align: center;
+    font-weight: 700; font-size: 0.82rem;
+  }
+  .cart-item .rm-btn {
+    color: var(--tomato); background: none; border: none;
+    cursor: pointer; font-size: 0.9rem; padding: 4px;
+  }
+  .cart-footer {
+    padding: 14px 16px;
+    border-top: 2px dashed #fde68a;
+    background: #fffaf1;
+    border-radius: 0 0 12px 12px;
+  }
+  .cart-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 10px; font-size: 0.9rem; color: var(--muted);
+  }
+  .cart-total b { font-size: 1.5rem; color: var(--tomato); font-weight: 800; }
+  .cart-actions { display: flex; gap: 8px; }
+  .cart-actions button {
+    flex: 1; padding: 11px; border: none;
+    border-radius: 10px; font-weight: 700;
+    font-size: 0.85rem; cursor: pointer;
+  }
+  .btn-pay {
+    background: linear-gradient(135deg, var(--palay), #15803d);
+    color: #fff;
+  }
+  .btn-pay:hover { box-shadow: 0 6px 16px rgba(22,163,74,0.4); }
+  .btn-clear {
+    background: #fff; color: var(--tomato);
+    border: 2px solid var(--tomato) !important;
+  }
+
+  .sari-table { width: 100%; font-size: 0.83rem; border-collapse: collapse; }
+  .sari-table thead th {
+    background: #fff7ed; color: var(--nipa-dark);
+    padding: 10px 12px; text-align: left;
+    font-weight: 700; font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    border-bottom: 2px solid #fde68a; white-space: nowrap;
+  }
+  .sari-table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f5ede0;
+    vertical-align: middle;
+  }
+  .sari-table tbody tr:hover { background: #fffaf1; }
+  .tbl-scroll { overflow-x: auto; }
+
+  .stock-pill { padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; }
+  .stock-ok { background: #dcfce7; color: #15803d; }
+  .stock-low { background: #fef3c7; color: #b45309; }
+  .stock-out { background: #fee2e2; color: #b91c1c; }
+  .badge-void { background: #1f2937; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; }
+
+  .btn-sari {
+    background: linear-gradient(135deg, var(--mango), var(--tomato));
+    color: #fff; border: none; border-radius: 10px;
+    padding: 9px 16px; font-weight: 700; font-size: 0.83rem;
+    cursor: pointer; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-sari:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(245,158,11,0.35); color: #fff; }
+  .btn-sari-outline {
+    background: #fff; color: var(--nipa-dark);
+    border: 2px solid var(--nipa); border-radius: 10px;
+    padding: 8px 14px; font-weight: 700; font-size: 0.83rem;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-sari-outline:hover { background: var(--nipa); color: #fff; }
+
+  .btn-icon-sari {
+    padding: 6px 9px; border: none; border-radius: 8px;
+    cursor: pointer; font-size: 0.78rem; margin-right: 3px;
+    transition: all 0.15s;
+  }
+  .bi-edit { background: #fef3c7; color: #b45309; }
+  .bi-edit:hover { background: var(--mango); color: #fff; }
+  .bi-del { background: #fee2e2; color: #b91c1c; }
+  .bi-del:hover { background: var(--tomato); color: #fff; }
+  .bi-view { background: #dbeafe; color: #1d4ed8; }
+  .bi-view:hover { background: var(--sky); color: #fff; }
+  .bi-add { background: #dcfce7; color: #15803d; }
+  .bi-add:hover { background: var(--palay); color: #fff; }
+  .bi-void { background: #fee2e2; color: #7f1d1d; }
+  .bi-void:hover { background: var(--tomato); color: #fff; }
+
+  .receipt {
+    background: #fff;
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    padding: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    max-width: 340px;
+    margin: 0 auto;
+    color: #1f2937;
+  }
+  .receipt h5 { text-align: center; margin: 0 0 4px; font-size: 1rem; font-weight: 800; letter-spacing: 1px; }
+  .receipt .r-sub { text-align: center; font-size: 0.72rem; color: #6b7280; margin-bottom: 12px; }
+  .receipt hr { border: none; border-top: 1px dashed #9ca3af; margin: 10px 0; }
+  .receipt .r-line { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 0.78rem; gap: 6px; }
+  .receipt .r-line span, .receipt .r-line b { word-break: break-word; }
+  .receipt .r-total { font-size: 1rem; font-weight: 800; padding-top: 8px; border-top: 2px solid #1f2937; margin-top: 8px; }
+  .receipt .r-thank { text-align: center; font-size: 0.72rem; color: #6b7280; margin-top: 12px; font-style: italic; }
+  .receipt .void-stamp {
+    text-align: center; color: var(--tomato); font-weight: 900;
+    font-size: 1.4rem; letter-spacing: 3px;
+    margin: 10px 0; transform: rotate(-6deg);
+    border: 3px double var(--tomato); padding: 6px;
+  }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #fff; border-top: 3px solid var(--nipa);
+    display: flex; justify-content: space-around;
+    padding: 8px 4px; z-index: 1000;
+    box-shadow: 0 -4px 20px rgba(139,90,43,0.15);
+    overflow-x: auto;
+  }
+  .bottom-nav::-webkit-scrollbar { display: none; }
+  .bottom-nav a {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 2px; padding: 8px 10px; min-width: 68px;
+    border-radius: 12px; color: var(--muted);
+    text-decoration: none; font-size: 0.65rem;
+    font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .bottom-nav a i { font-size: 1.15rem; }
+  .bottom-nav a:hover { color: var(--nipa-dark); background: #fffaf1; }
+  .bottom-nav a.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--mango), var(--tomato));
+    box-shadow: 0 4px 12px rgba(245,158,11,0.4);
+    transform: translateY(-2px);
+  }
+  .bottom-nav a.active i { color: #fff; }
+
+  .modal-content { border-radius: 16px; border: 2px solid var(--nipa); }
+  .modal-header {
+    background: linear-gradient(135deg, var(--mango), var(--tomato));
+    color: #fff; border-radius: 14px 14px 0 0; border: none;
+  }
+  .modal-title { color: #fff; font-weight: 800; font-size: 1rem; }
+  .modal-header .btn-close { filter: invert(1); }
+  .modal-footer { border-top: 2px dashed #fde68a; }
+
+  .hidden { display: none !important; }
+
+  .search-input {
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 0.85rem; border: 1.5px solid var(--line);
+    width: 100%; margin-bottom: 0;
+    background: #fff;
+  }
+  .search-input:focus {
+    outline: none; border-color: var(--mango);
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+  }
+  .filter-bar {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .filter-bar .search-input,
+  .filter-bar .form-control,
+  .filter-bar .form-select {
+    margin-bottom: 0; flex: 1; min-width: 140px;
+  }
+  .voided-row td { opacity: 0.55; }
+  .utang-detail-box {
+    background: #fffaf1; border-radius: 10px;
+    padding: 12px; margin-bottom: 10px;
+    border: 1px solid #fef3c7;
+    font-size: 0.82rem;
+  }
+  .utang-detail-box h6 {
+    font-weight: 700; color: var(--nipa-dark);
+    margin-bottom: 6px; font-size: 0.85rem;
+  }
+  .settings-section {
+    background: #fff; border-radius: 14px;
+    padding: 18px; border: 1px solid #f5ede0;
+    margin-bottom: 16px;
+  }
+  .settings-section h5 {
+    color: var(--nipa-dark); font-weight: 800;
+    font-size: 0.95rem; margin-bottom: 14px;
+    padding-bottom: 10px; border-bottom: 2px dashed #fde68a;
+  }
+  .danger-zone { border-left: 5px solid var(--tomato); }
+
+  @media (max-width: 768px) {
+    .pos-layout { grid-template-columns: 1fr; }
+    .cart-panel { position: static; max-height: none; }
+    .cart-items { max-height: 260px; }
+    .store-brand h1 { font-size: 0.9rem; }
+    .store-brand small { font-size: 0.65rem; }
+    .store-brand .icon-wrap { width: 40px; height: 40px; font-size: 1.2rem; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    .bottom-nav a { min-width: 58px; padding: 6px 6px; font-size: 0.6rem; }
+    .bottom-nav a i { font-size: 1.05rem; }
+    .filter-bar .search-input,
+    .filter-bar .form-control,
+    .filter-bar .form-select { min-width: 100%; }
+  }
+
+  .fade-in { animation: fadeInSari 0.3s ease-in; }
+  @keyframes fadeInSari {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .toast-sari {
+    position: fixed; bottom: 100px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--nipa-dark); color: #fff;
+    padding: 10px 20px; border-radius: 30px;
+    font-size: 0.85rem; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    z-index: 2000;
+    animation: toastIn 0.3s;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translate(-50%, 20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== LANDING PAGE ==================== -->
+<div id="landingPage">
+
+  <div class="store-banner"></div>
+  <header class="store-header">
+    <div class="store-brand">
+      <div class="icon-wrap"><i class="fa-solid fa-store"></i></div>
+      <div>
+        <h1>Sari-Sari Store</h1>
+        <small>Walled City · Jolo, Sulu</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="storefront">
+    <div class="awning"></div>
+    <div class="storefront-card">
+      <h2>Sari-Sari Store Inventory Management System</h2>
+      <p class="sub">For Walled City, Jolo, Sulu — a POS-style inventory system for local sari-sari store owners.</p>
+      <div class="tag-row">
+        <span class="tag"><i class="fa-solid fa-cash-register"></i> POS Register</span>
+        <span class="tag"><i class="fa-solid fa-boxes-stacked"></i> Stock Tracking</span>
+        <span class="tag"><i class="fa-solid fa-receipt"></i> Receipts</span>
+        <span class="tag"><i class="fa-solid fa-peso-sign"></i> Utang / Credit</span>
+        <span class="tag"><i class="fa-solid fa-chart-line"></i> Sales Reports</span>
+      </div>
+
+      <div class="login-panel">
+        <h3><i class="fa-solid fa-store"></i> Mag-login</h3>
+        <p class="sub2">Select role and enter credentials</p>
+
+        <div class="role-pill-group">
+          <button type="button" class="active" data-role="cashier" onclick="setRole('cashier')"><i class="fa-solid fa-cash-register"></i> Cashier</button>
+          <button type="button" data-role="owner" onclick="setRole('owner')"><i class="fa-solid fa-user-tie"></i> Owner</button>
+        </div>
+
+        <form onsubmit="handleLogin(event)">
+          <input type="text" id="loginUser" class="form-control" placeholder="Username" required>
+          <input type="password" id="loginPass" class="form-control" placeholder="Password" required>
+          <button type="submit" class="btn-mango"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+        </form>
+        <div id="alertBox" class="alert mt-2" style="display:none; font-size:0.82rem; padding:8px 12px;"></div>
+
+        <div class="demo-tag">
+          <b>Demo Accounts:</b><br>
+          Owner: <b>owner</b> / <b>owner123</b><br>
+          Cashier: <b>cashier</b> / <b>cashier123</b>
+        </div>
+      </div>
+
+      <div class="store-features">
+        <div class="store-tile"><i class="fa-solid fa-cash-register" style="color:var(--mango)"></i><h6>Cash Register</h6><p>Tap products to add to cart — POS style</p></div>
+        <div class="store-tile"><i class="fa-solid fa-receipt" style="color:var(--tomato)"></i><h6>Auto Receipts</h6><p>Printable receipts with discount support</p></div>
+        <div class="store-tile"><i class="fa-solid fa-boxes-stacked" style="color:var(--palay)"></i><h6>Stock Alerts</h6><p>Low-stock and out-of-stock warnings</p></div>
+        <div class="store-tile"><i class="fa-solid fa-hand-holding-dollar" style="color:var(--sky)"></i><h6>Utang List</h6><p>Partial payments & history tracking</p></div>
+        <div class="store-tile"><i class="fa-solid fa-chart-simple" style="color:var(--plum)"></i><h6>Sales Reports</h6><p>Date-range analytics & profit</p></div>
+        <div class="store-tile"><i class="fa-solid fa-truck-fast" style="color:var(--nipa)"></i><h6>Restocking</h6><p>Add stock & keep an audit trail</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align:center; padding:22px 15px; color:var(--muted); font-size:0.75rem;">
+    <p style="margin-bottom:4px; color:var(--nipa-dark); font-weight:700;">Sari-Sari Store Inventory Management System for Walled City, Jolo, Sulu</p>
+    <p style="margin:0;">HTML5 · CSS3 · JavaScript · localStorage Only</p>
+  </footer>
+</div>
+
+<!-- ==================== APP SHELL ==================== -->
+<div id="appPage" class="hidden">
+  <div class="store-banner"></div>
+  <header class="store-header">
+    <div class="store-brand">
+      <div class="icon-wrap"><i class="fa-solid fa-store"></i></div>
+      <div>
+        <h1>Sari-Sari Store</h1>
+        <small>Walled City · Jolo, Sulu</small>
+      </div>
+    </div>
+    <div class="header-actions" id="headerActions">
+      <span class="user-chip" id="userChip"><i class="fa-solid fa-user"></i> --</span>
+      <button class="btn-sari-outline" onclick="logout()" title="Logout"><i class="fa-solid fa-power-off"></i></button>
+    </div>
+  </header>
+
+  <main class="app-main" id="pageContent"></main>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ============================================================
+   STORAGE
+   ============================================================ */
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+  obj: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }
+};
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+function jsStr(s) { return JSON.stringify(String(s)).replace(/"/g, "&quot;"); }
+function money(n) { return "₱" + Number(n || 0).toFixed(2); }
+function lowStockThreshold() {
+  const s = DB.obj("settings") || {};
+  return Number(s.lowStockThreshold) || 5;
+}
+function storeInfo() {
+  const s = DB.obj("settings") || {};
+  return {
+    name: s.storeName || "Sari-Sari Store",
+    address: s.address || "Walled City · Jolo, Sulu"
+  };
+}
+function activeSales() {
+  return DB.get("sales").filter(s => !s.voided);
+}
+
+function toast(msg) {
+  const t = document.createElement("div");
+  t.className = "toast-sari";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1800);
+}
+
+/* ============================================================
+   SEED + MIGRATIONS
+   ============================================================ */
+function seed() {
+  let users = DB.get("users");
+  if (!Array.isArray(users)) users = [];
+
+  if (!users.some(u => u.username === "owner")) {
+    users.push({ id: 1, role: "owner", name: "Aling Nena (Owner)", username: "owner", password: "owner123" });
+  }
+  if (!users.some(u => u.username === "cashier")) {
+    users.push({ id: 2, role: "cashier", name: "Mang Tomas (Cashier)", username: "cashier", password: "cashier123" });
+  }
+  DB.set("users", users);
+
+  if (DB.get("products").length === 0) {
+    DB.set("products", [
+      { id: 101, emoji: "🍜", name: "Lucky Me Pancit Canton", category: "Noodles", price: 15, cost: 11, stock: 48, unit: "pack" },
+      { id: 102, emoji: "🥤", name: "Coke Sakto 200ml", category: "Drinks", price: 20, cost: 15, stock: 32, unit: "bottle" },
+      { id: 103, emoji: "🍫", name: "Choc Nut", category: "Snacks", price: 5, cost: 3, stock: 100, unit: "pc" },
+      { id: 104, emoji: "🍬", name: "Mentos Candy", category: "Snacks", price: 8, cost: 5, stock: 60, unit: "pc" },
+      { id: 105, emoji: "🧂", name: "Silver Swan Soy", category: "Condiments", price: 22, cost: 17, stock: 15, unit: "bottle" },
+      { id: 106, emoji: "🍚", name: "Rice (per kilo)", category: "Staples", price: 55, cost: 48, stock: 80, unit: "kg" },
+      { id: 107, emoji: "🧴", name: "Shampoo Sachet", category: "Personal Care", price: 7, cost: 4, stock: 120, unit: "sachet" },
+      { id: 108, emoji: "📝", name: "Notebook (small)", category: "School Supplies", price: 15, cost: 10, stock: 25, unit: "pc" },
+      { id: 109, emoji: "✏️", name: "Ballpen", category: "School Supplies", price: 10, cost: 6, stock: 40, unit: "pc" },
+      { id: 110, emoji: "🥛", name: "Bear Brand 300g", category: "Drinks", price: 105, cost: 92, stock: 12, unit: "can" },
+      { id: 111, emoji: "🍞", name: "Pandesal", category: "Bakery", price: 4, cost: 3, stock: 50, unit: "pc" },
+      { id: 112, emoji: "🥚", name: "Egg (per piece)", category: "Staples", price: 9, cost: 7, stock: 60, unit: "pc" },
+      { id: 113, emoji: "🧴", name: "Alcohol 70% 250ml", category: "Personal Care", price: 45, cost: 35, stock: 8, unit: "bottle" },
+      { id: 114, emoji: "🍪", name: "Rebisco Crackers", category: "Snacks", price: 7, cost: 5, stock: 3, unit: "pc" },
+      { id: 115, emoji: "💧", name: "Wilkins 500ml", category: "Drinks", price: 18, cost: 13, stock: 44, unit: "bottle" }
+    ]);
+  }
+
+  if (DB.get("categories").length === 0) {
+    DB.set("categories", ["Noodles", "Drinks", "Snacks", "Condiments", "Staples", "Personal Care", "School Supplies", "Bakery"]);
+  }
+
+  if (!localStorage.getItem("sales")) DB.set("sales", []);
+  if (!localStorage.getItem("utang")) DB.set("utang", []);
+  if (!localStorage.getItem("cart")) DB.set("cart", []);
+  if (!localStorage.getItem("stockLog")) DB.set("stockLog", []);
+  if (!DB.obj("settings")) DB.set("settings", {
+    storeName: "Sari-Sari Store",
+    address: "Walled City · Jolo, Sulu",
+    lowStockThreshold: 5
+  });
+
+  // ---- Migrations for existing installs ----
+  let sales = DB.get("sales"), salesChanged = false;
+  sales.forEach(s => {
+    if (s.voided === undefined) { s.voided = false; salesChanged = true; }
+    if (s.subtotal === undefined) { s.subtotal = s.total; s.discount = 0; salesChanged = true; }
+  });
+  if (salesChanged) DB.set("sales", sales);
+
+  let utang = DB.get("utang"), utangChanged = false;
+  utang.forEach(u => {
+    if (!Array.isArray(u.payments)) { u.payments = []; utangChanged = true; }
+  });
+  if (utangChanged) DB.set("utang", utang);
+}
+seed();
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+let currentRole = "cashier";
+
+function setRole(role) {
+  currentRole = role;
+  document.querySelectorAll(".role-pill-group button").forEach(b => b.classList.remove("active"));
+  const btn = document.querySelector('.role-pill-group button[data-role="' + role + '"]');
+  if (btn) btn.classList.add("active");
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const u = document.getElementById("loginUser").value.trim().toLowerCase();
+  const p = document.getElementById("loginPass").value.trim();
+  const box = document.getElementById("alertBox");
+  const users = DB.get("users");
+  const found = users.find(x => x.role === currentRole && x.username.toLowerCase() === u && x.password === p);
+  if (found) {
+    box.style.display = "none";
+    localStorage.setItem("currentUser", JSON.stringify(found));
+    enterApp();
+  } else {
+    const sameName = users.find(x => x.username.toLowerCase() === u);
+    if (sameName && sameName.role !== currentRole) {
+      box.className = "alert alert-warning";
+      box.textContent = "That account is a " + sameName.role + ". Pick the correct role.";
+    } else {
+      box.className = "alert alert-danger";
+      box.textContent = "Invalid credentials.";
+    }
+    box.style.display = "block";
+  }
+  return false;
+}
+
+function logout() {
+  if (!confirm("Logout?")) return;
+  localStorage.removeItem("currentUser");
+  localStorage.removeItem("cart");
+  location.reload();
+}
+
+/* ============================================================
+   MENUS
+   ============================================================ */
+const MENUS = {
+  cashier: [
+    { id: "pos", l: "POS", i: "fa-cash-register" },
+    { id: "products", l: "Products", i: "fa-boxes-stacked" },
+    { id: "sales", l: "Sales", i: "fa-receipt" },
+    { id: "utang", l: "Utang", i: "fa-hand-holding-dollar" },
+    { id: "dashboard", l: "Home", i: "fa-house" }
+  ],
+  owner: [
+    { id: "dashboard", l: "Home", i: "fa-house" },
+    { id: "pos", l: "POS", i: "fa-cash-register" },
+    { id: "products", l: "Products", i: "fa-boxes-stacked" },
+    { id: "categories", l: "Categories", i: "fa-tags" },
+    { id: "sales", l: "Sales", i: "fa-receipt" },
+    { id: "reports", l: "Reports", i: "fa-chart-simple" },
+    { id: "utang", l: "Utang", i: "fa-hand-holding-dollar" },
+    { id: "stocklog", l: "Stock Log", i: "fa-truck-fast" },
+    { id: "users", l: "Users", i: "fa-users" }
+  ]
+};
+
+function enterApp() {
+  const u = DB.obj("currentUser");
+  if (!u) return;
+  document.getElementById("landingPage").classList.add("hidden");
+  document.getElementById("appPage").classList.remove("hidden");
+
+  // Header: add settings gear for owner
+  const actions = document.getElementById("headerActions");
+  const existingGear = document.getElementById("settingsBtn");
+  if (u.role === "owner" && !existingGear) {
+    actions.insertAdjacentHTML(
+      "afterbegin",
+      `<button id="settingsBtn" class="btn-sari-outline" onclick="loadPage('settings')" title="Settings"><i class="fa-solid fa-gear"></i></button>`
+    );
+  } else if (u.role !== "owner" && existingGear) {
+    existingGear.remove();
+  }
+
+  const menu = MENUS[u.role];
+  let html = "";
+  menu.forEach(m => {
+    html += '<a onclick="loadPage(\'' + m.id + '\')" data-page="' + m.id + '"><i class="fa-solid ' + m.i + '"></i><span>' + m.l + '</span></a>';
+  });
+  document.getElementById("bottomNav").innerHTML = html;
+  document.getElementById("userChip").innerHTML = '<i class="fa-solid fa-user"></i> ' + esc(u.name);
+
+  loadPage(u.role === "cashier" ? "pos" : "dashboard");
+}
+
+function loadPage(id) {
+  document.querySelectorAll(".bottom-nav a").forEach(a => a.classList.toggle("active", a.dataset.page === id));
+  const u = DB.obj("currentUser");
+  const P = {
+    dashboard: pageDashboard,
+    pos: pagePOS,
+    products: pageProducts,
+    categories: pageCategories,
+    sales: pageSales,
+    reports: pageReports,
+    utang: pageUtang,
+    users: pageUsers,
+    stocklog: pageStockLog,
+    settings: pageSettings
+  };
+  if (P[id]) P[id](u);
+  window.scrollTo(0, 0);
+}
+
+function setPage(html) { document.getElementById("pageContent").innerHTML = html; }
+
+/* ============================================================
+   PRINT — isolated iframe (reliable across all browsers)
+   ============================================================ */
+function printReceiptFrom(sourceElId) {
+  const src = document.getElementById(sourceElId);
+  if (!src) { alert("Receipt not found."); return; }
+  const receipt = src.querySelector(".receipt") || src;
+
+  // Build an isolated print document inside a hidden iframe
+  const iframe = document.createElement("iframe");
+  iframe.setAttribute("aria-hidden", "true");
+  iframe.style.cssText =
+    "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;";
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentWindow.document;
+  doc.open();
+  doc.write(`<!DOCTYPE html><html><head><title>Receipt</title>
+<style>
+  @page { margin: 4mm; size: auto; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#fff; color:#000; }
+  body { font-family: 'Courier New', monospace; }
+  .receipt { max-width: 80mm; margin: 0 auto; padding: 2mm; font-size: 12px; line-height: 1.35; }
+  .receipt h5 { text-align:center; margin:0 0 4px; font-size:14px; font-weight:800; letter-spacing:1px; }
+  .receipt .r-sub { text-align:center; font-size:10px; margin-bottom:10px; }
+  .receipt hr { border:none; border-top:1px dashed #000; margin:8px 0; }
+  .receipt .r-line { display:flex; justify-content:space-between; margin-bottom:3px; font-size:11px; gap:6px; }
+  .receipt .r-line span, .receipt .r-line b { word-break: break-word; }
+  .receipt .r-total { font-size:13px; font-weight:800; padding-top:6px; border-top:2px solid #000; margin-top:6px; }
+  .receipt .r-thank { text-align:center; font-size:10px; margin-top:10px; font-style:italic; }
+  .receipt .void-stamp { text-align:center; color:#dc2626; font-weight:900; font-size:18px;
+                         letter-spacing:3px; margin:8px 0; border:3px double #dc2626; padding:4px; }
+</style>
+</head><body>${receipt.outerHTML}</body></html>`);
+  doc.close();
+
+  const triggerPrint = () => {
+    try {
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
+    } catch (err) {
+      console.error("Print failed:", err);
+      alert("Print failed: " + err.message);
+    }
+    // Remove iframe well after the dialog closes (30s is generous; browsers reuse it)
+    setTimeout(() => { try { document.body.removeChild(iframe); } catch (_) {} }, 30000);
+  };
+
+  // Give the iframe a moment to fully render before printing
+  if (doc.readyState === "complete") {
+    setTimeout(triggerPrint, 120);
+  } else {
+    iframe.onload = () => setTimeout(triggerPrint, 120);
+  }
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function pageDashboard(u) {
+  const products = DB.get("products");
+  const sales = activeSales();
+  const utang = DB.get("utang");
+  const threshold = lowStockThreshold();
+
+  const todayStart = new Date(); todayStart.setHours(0,0,0,0);
+  const todayStartTs = todayStart.getTime();
+  const todaySales = sales.filter(s => s.id >= todayStartTs);
+  const todayRevenue = todaySales.reduce((sum, s) => sum + s.total, 0);
+  const totalRevenue = sales.reduce((sum, s) => sum + s.total, 0);
+  const lowStock = products.filter(p => p.stock > 0 && p.stock <= threshold).length;
+  const outOfStock = products.filter(p => p.stock === 0).length;
+  const totalUtang = utang.filter(x => x.status !== "Paid").reduce((sum, x) => sum + (x.balance || 0), 0);
+  const inventoryCost = products.reduce((s, p) => s + (p.cost || 0) * p.stock, 0);
+  const inventoryRetail = products.reduce((s, p) => s + p.price * p.stock, 0);
+
+  const recentSales = sales.slice().sort((a,b) => b.id - a.id).slice(0, 5);
+
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-house"></i> Dashboard</h2>
+      <p>Welcome back, ${esc(u.name)}</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-tile-sari"><i class="fa-solid fa-peso-sign"></i><h3>${money(todayRevenue)}</h3><p>Today's Sales</p></div>
+      <div class="stat-tile-sari t-green"><i class="fa-solid fa-receipt"></i><h3>${todaySales.length}</h3><p>Transactions Today</p></div>
+      <div class="stat-tile-sari t-blue"><i class="fa-solid fa-chart-line"></i><h3>${money(totalRevenue)}</h3><p>Total Revenue</p></div>
+      <div class="stat-tile-sari t-purple"><i class="fa-solid fa-warehouse"></i><h3>${money(inventoryCost)}</h3><p>Stock Value (Cost)</p></div>
+      <div class="stat-tile-sari t-purple"><i class="fa-solid fa-tag"></i><h3>${money(inventoryRetail)}</h3><p>Stock Value (Retail)</p></div>
+      <div class="stat-tile-sari t-red"><i class="fa-solid fa-triangle-exclamation"></i><h3>${lowStock + outOfStock}</h3><p>Stock Alerts</p></div>
+      <div class="stat-tile-sari t-purple"><i class="fa-solid fa-boxes-stacked"></i><h3>${products.length}</h3><p>Total Products</p></div>
+      <div class="stat-tile-sari t-red"><i class="fa-solid fa-hand-holding-dollar"></i><h3>${money(totalUtang)}</h3><p>Outstanding Utang</p></div>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-clock-rotate-left"></i> Recent Sales</h4>
+      ${recentSales.length ? `
+        <div class="tbl-scroll"><table class="sari-table">
+          <thead><tr><th>Date</th><th>Receipt #</th><th>Items</th><th>Cashier</th><th>Total</th></tr></thead>
+          <tbody>
+            ${recentSales.map(s => `
+              <tr>
+                <td>${esc(s.date)}</td>
+                <td><b>${esc(s.receiptNo)}</b></td>
+                <td>${s.items.length} item(s)</td>
+                <td>${esc(s.cashier)}</td>
+                <td><b style="color:var(--tomato)">${money(s.total)}</b></td>
+              </tr>`).join("")}
+          </tbody>
+        </table></div>
+      ` : '<p style="color:var(--muted); font-size:0.85rem; margin:0;">No sales yet.</p>'}
+    </div>
+
+    ${(lowStock + outOfStock) > 0 ? `
+      <div class="card-sari">
+        <h4><i class="fa-solid fa-triangle-exclamation" style="color:var(--tomato)"></i> Stock Alerts</h4>
+        <div class="tbl-scroll"><table class="sari-table">
+          <thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>Status</th></tr></thead>
+          <tbody>
+            ${products.filter(p => p.stock <= threshold).map(p => `
+              <tr>
+                <td>${p.emoji} <b>${esc(p.name)}</b></td>
+                <td>${esc(p.category)}</td>
+                <td>${p.stock} ${esc(p.unit)}</td>
+                <td>${p.stock === 0 ? '<span class="stock-pill stock-out">Out of Stock</span>' : '<span class="stock-pill stock-low">Low Stock</span>'}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table></div>
+      </div>
+    ` : ""}
+  `);
+}
+
+/* ============================================================
+   POS
+   ============================================================ */
+let currentCategory = "All";
+let payDiscount = 0;
+
+function pagePOS(u) {
+  const products = DB.get("products");
+  const categories = ["All", ...DB.get("categories")];
+  const cart = DB.get("cart");
+  const threshold = lowStockThreshold();
+  const visible = currentCategory === "All" ? products : products.filter(p => p.category === currentCategory);
+
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-cash-register"></i> Cash Register</h2>
+      <p>Tap a product to add it to the cart</p>
+    </div>
+
+    <div class="pos-layout">
+      <div>
+        <div class="card-sari" style="padding:12px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+            ${categories.map(c => `
+              <button class="btn-sari-outline" style="${c === currentCategory ? 'background:linear-gradient(135deg,var(--mango),var(--tomato)); color:#fff; border:none;' : ''}" onclick="filterCategory(${jsStr(c)})">
+                ${esc(c)}
+              </button>`).join("")}
+          </div>
+          <input type="text" id="posSearch" class="search-input" placeholder="🔍 Search product..." oninput="filterPOSProducts()">
+        </div>
+
+        <div class="product-grid" id="posGrid">
+          ${visible.map(p => {
+            const out = p.stock === 0;
+            const low = p.stock > 0 && p.stock <= threshold;
+            return `
+              <div class="product-tile ${out ? 'out-of-stock' : ''}" data-name="${esc(p.name.toLowerCase())}" onclick="${out ? '' : `addToCart(${p.id})`}">
+                ${out ? '<span class="badge-out">OUT</span>' : low ? '<span class="badge-low">LOW</span>' : ''}
+                <span class="emoji">${p.emoji}</span>
+                <h6>${esc(p.name)}</h6>
+                <div class="price">${money(p.price)}</div>
+                <div class="stock">${p.stock} ${esc(p.unit)}</div>
+              </div>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="cart-panel">
+        <div class="cart-header">
+          <i class="fa-solid fa-shopping-basket"></i> Cart
+          <span style="margin-left:auto; background:rgba(255,255,255,0.25); padding:2px 10px; border-radius:12px; font-size:0.75rem;">${cart.length}</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+          ${renderCartItems()}
+        </div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total:</span>
+            <b id="cartTotal">${money(cartTotal())}</b>
+          </div>
+          <div class="cart-actions">
+            <button class="btn-clear" onclick="clearCart()"><i class="fa-solid fa-trash"></i> Clear</button>
+            <button class="btn-pay" onclick="openPayment()"><i class="fa-solid fa-money-bill-wave"></i> Bayad</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="payModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="fa-solid fa-money-bill-wave"></i> Payment</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div style="margin-bottom:12px; font-size:0.9rem;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span>Subtotal:</span>
+                <b id="paySubtotal">${money(cartTotal())}</b>
+              </div>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Discount (₱):</label>
+              <input type="number" id="payDiscount" class="form-control" placeholder="0.00" min="0" step="0.01" oninput="computeDiscount()">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px; padding-top:6px; border-top:1px dashed #e5e7eb;">
+                <span style="font-weight:700;">Total to Pay:</span>
+                <b style="color:var(--tomato); font-size:1.2rem;" id="payTotal">${money(cartTotal())}</b>
+              </div>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Payment Type:</label>
+              <select id="payType" class="form-select" onchange="toggleUtangField()">
+                <option value="Cash">Cash</option>
+                <option value="Utang">Utang (Credit)</option>
+              </select>
+              <div id="utangField" style="display:none;">
+                <input type="text" id="utangName" class="form-control" placeholder="Customer Name (for utang)">
+              </div>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Amount Received (₱):</label>
+              <input type="number" id="cashReceived" class="form-control" placeholder="0.00" min="0" step="0.01" oninput="computeChange()">
+              <div id="changeBox" style="background:#dcfce7; padding:10px; border-radius:10px; text-align:center; font-weight:700; color:#15803d; display:none;">
+                Sukli (Change): ₱<span id="changeAmt">0.00</span>
+              </div>
+            </div>
+            <button class="btn-mango" onclick="processPayment()"><i class="fa-solid fa-check"></i> Confirm Payment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="modal fade" id="receiptModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="fa-solid fa-receipt"></i> Receipt</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div id="receiptPreview"></div>
+            <div style="display:flex; gap:8px; margin-top:14px;">
+              <button class="btn-sari-outline" style="flex:1;" onclick="printReceiptFrom('receiptPreview')"><i class="fa-solid fa-print"></i> Print</button>
+              <button class="btn-mango" style="flex:1;" onclick="newSaleAfterReceipt()"><i class="fa-solid fa-plus"></i> New Sale</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+function filterPOSProducts() {
+  const q = (document.getElementById("posSearch").value || "").toLowerCase();
+  document.querySelectorAll("#posGrid .product-tile").forEach(el => {
+    const name = el.dataset.name || "";
+    el.style.display = name.includes(q) ? "" : "none";
+  });
+}
+
+function filterCategory(c) {
+  currentCategory = c;
+  pagePOS(DB.obj("currentUser"));
+}
+
+function renderCartItems() {
+  const cart = DB.get("cart");
+  if (cart.length === 0) return '<div class="cart-empty"><i class="fa-solid fa-basket-shopping" style="font-size:2rem; color:#d1d5db;"></i><p style="margin-top:8px;">Cart is empty</p></div>';
+  return cart.map(item => `
+    <div class="cart-item">
+      <span class="emoji-sm">${item.emoji}</span>
+      <div class="info">
+        <b>${esc(item.name)}</b>
+        <small>${money(item.price)} × ${item.qty} = <b style="color:var(--tomato)">${money(item.price * item.qty)}</b></small>
+      </div>
+      <div class="qty-ctrl">
+        <button onclick="decreaseQty(${item.id})">−</button>
+        <span>${item.qty}</span>
+        <button onclick="increaseQty(${item.id})">+</button>
+      </div>
+      <button class="rm-btn" onclick="removeFromCart(${item.id})"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  `).join("");
+}
+
+function cartTotal() {
+  return DB.get("cart").reduce((s, i) => s + (i.price * i.qty), 0);
+}
+
+function updateCartUI() {
+  const items = document.getElementById("cartItems");
+  const totalEl = document.getElementById("cartTotal");
+  if (items) items.innerHTML = renderCartItems();
+  if (totalEl) totalEl.textContent = money(cartTotal());
+}
+
+function addToCart(productId) {
+  const products = DB.get("products");
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  if (product.stock === 0) { toast("Out of stock!"); return; }
+  const cart = DB.get("cart");
+  const existing = cart.find(i => i.id === productId);
+  if (existing) {
+    if (existing.qty >= product.stock) { toast("Not enough stock!"); return; }
+    existing.qty++;
+  } else {
+    cart.push({ id: product.id, emoji: product.emoji, name: product.name, price: product.price, qty: 1, cost: product.cost });
+  }
+  DB.set("cart", cart);
+  updateCartUI();
+}
+
+function increaseQty(productId) { addToCart(productId); }
+function decreaseQty(productId) {
+  const cart = DB.get("cart");
+  const idx = cart.findIndex(i => i.id === productId);
+  if (idx < 0) return;
+  if (cart[idx].qty > 1) cart[idx].qty--;
+  else cart.splice(idx, 1);
+  DB.set("cart", cart);
+  updateCartUI();
+}
+function removeFromCart(productId) {
+  DB.set("cart", DB.get("cart").filter(i => i.id !== productId));
+  updateCartUI();
+}
+function clearCart() {
+  if (!confirm("Clear the cart?")) return;
+  DB.set("cart", []);
+  updateCartUI();
+}
+
+function openPayment() {
+  const cart = DB.get("cart");
+  if (cart.length === 0) { toast("Cart is empty!"); return; }
+  payDiscount = 0;
+  const sub = cartTotal();
+  document.getElementById("paySubtotal").textContent = money(sub);
+  document.getElementById("payDiscount").value = "";
+  document.getElementById("payTotal").textContent = money(sub);
+  document.getElementById("payType").value = "Cash";
+  document.getElementById("utangField").style.display = "none";
+  document.getElementById("utangName").value = "";
+  document.getElementById("cashReceived").value = "";
+  document.getElementById("changeBox").style.display = "none";
+  new bootstrap.Modal(document.getElementById("payModal")).show();
+}
+
+function toggleUtangField() {
+  const type = document.getElementById("payType").value;
+  document.getElementById("utangField").style.display = type === "Utang" ? "block" : "none";
+  document.getElementById("changeBox").style.display = "none";
+}
+
+function currentPayTotal() {
+  return Math.max(0, cartTotal() - payDiscount);
+}
+
+function computeDiscount() {
+  const sub = cartTotal();
+  let d = parseFloat(document.getElementById("payDiscount").value) || 0;
+  if (d < 0) d = 0;
+  if (d > sub) d = sub;
+  payDiscount = d;
+  document.getElementById("payTotal").textContent = money(currentPayTotal());
+  computeChange();
+}
+
+function computeChange() {
+  const total = currentPayTotal();
+  const received = parseFloat(document.getElementById("cashReceived").value) || 0;
+  const box = document.getElementById("changeBox");
+  const amt = document.getElementById("changeAmt");
+  if (received > 0) {
+    const change = received - total;
+    if (change >= 0) {
+      box.style.background = "#dcfce7";
+      box.style.color = "#15803d";
+      amt.textContent = change.toFixed(2);
+    } else {
+      box.style.background = "#fee2e2";
+      box.style.color = "#b91c1c";
+      amt.textContent = "Kulang ng " + money(Math.abs(change));
+    }
+    box.style.display = "block";
+  } else box.style.display = "none";
+}
+
+function processPayment() {
+  const cart = DB.get("cart");
+  const u = DB.obj("currentUser");
+  if (cart.length === 0) { toast("Cart empty."); return; }
+
+  const type = document.getElementById("payType").value;
+  const subtotal = cartTotal();
+  const discount = payDiscount;
+  const total = currentPayTotal();
+
+  if (type === "Utang") {
+    const custName = document.getElementById("utangName").value.trim();
+    if (!custName) { alert("Please enter customer name for utang."); return; }
+    const utang = DB.get("utang");
+    utang.push({
+      id: Date.now(),
+      customer: custName,
+      items: cart.slice(),
+      amount: total,
+      balance: total,
+      date: new Date().toLocaleString(),
+      status: "Unpaid",
+      payments: []
+    });
+    DB.set("utang", utang);
+  }
+
+  const sales = DB.get("sales");
+  const receiptNo = "R" + Date.now().toString().slice(-6);
+  const sale = {
+    id: Date.now(),
+    receiptNo,
+    items: cart.slice(),
+    subtotal, discount, total,
+    type,
+    cashier: u.name,
+    date: new Date().toLocaleString(),
+    voided: false
+  };
+  sales.push(sale);
+  DB.set("sales", sales);
+
+  const products = DB.get("products");
+  cart.forEach(item => {
+    const p = products.find(x => x.id === item.id);
+    if (p) p.stock = Math.max(0, p.stock - item.qty);
+  });
+  DB.set("products", products);
+
+  bootstrap.Modal.getInstance(document.getElementById("payModal")).hide();
+  showReceipt(sale);
+}
+
+function buildReceiptHTML(sale) {
+  const info = storeInfo();
+  return `
+    <div class="receipt">
+      <h5>${esc(info.name.toUpperCase())}</h5>
+      <div class="r-sub">${esc(info.address)}</div>
+      ${sale.voided ? '<div class="void-stamp">VOIDED</div>' : ''}
+      <hr>
+      <div class="r-line"><span>Receipt No:</span><b>${esc(sale.receiptNo)}</b></div>
+      <div class="r-line"><span>Date:</span><span>${esc(sale.date)}</span></div>
+      <div class="r-line"><span>Cashier:</span><span>${esc(sale.cashier)}</span></div>
+      <hr>
+      ${sale.items.map(i => `
+        <div class="r-line"><span>${esc(i.name)}</span></div>
+        <div class="r-line" style="padding-left:12px; color:#6b7280;">
+          <span>${i.qty} × ${money(i.price)}</span>
+          <span>${money(i.qty * i.price)}</span>
+        </div>
+      `).join("")}
+      <hr>
+      ${sale.discount ? `<div class="r-line"><span>Subtotal:</span><span>${money(sale.subtotal)}</span></div>
+      <div class="r-line"><span>Discount:</span><span>-${money(sale.discount)}</span></div>` : ''}
+      <div class="r-line r-total"><span>TOTAL:</span><span>${money(sale.total)}</span></div>
+      <div class="r-line"><span>Payment:</span><span>${esc(sale.type)}</span></div>
+      ${sale.voided ? `<hr><div class="r-line"><span>Voided:</span><span>${esc(sale.voidedAt || '')}</span></div>
+      <div class="r-line"><span>Reason:</span><span>${esc(sale.voidReason || '')}</span></div>` : ''}
+      <hr>
+      <div class="r-thank">Salamat sa pagtangkilik!<br>Balik po kayo! 🏪</div>
+    </div>
+  `;
+}
+
+function showReceipt(sale) {
+  document.getElementById("receiptPreview").innerHTML = buildReceiptHTML(sale);
+  new bootstrap.Modal(document.getElementById("receiptModal")).show();
+}
+
+function newSaleAfterReceipt() {
+  DB.set("cart", []);
+  bootstrap.Modal.getInstance(document.getElementById("receiptModal")).hide();
+  loadPage("pos");
+}
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+function pageProducts(u) {
+  const products = DB.get("products");
+  const isOwner = u.role === "owner";
+  const threshold = lowStockThreshold();
+
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-boxes-stacked"></i> Products</h2>
+      <p>${products.length} product${products.length !== 1 ? 's' : ''} in inventory</p>
+    </div>
+
+    ${isOwner ? `
+      <div class="card-sari">
+        <h4><i class="fa-solid fa-plus"></i> Add Product</h4>
+        <button class="btn-sari" onclick="openProductForm()"><i class="fa-solid fa-plus"></i> New Product</button>
+      </div>
+    ` : ""}
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-list"></i> Inventory List</h4>
+      <div class="filter-bar">
+        <input type="text" id="prodSearch" class="search-input" placeholder="🔍 Search products..." oninput="filterProductRows()">
+      </div>
+      <div class="tbl-scroll"><table class="sari-table" id="productsTable">
+        <thead>
+          <tr>
+            <th></th><th>Product</th><th>Category</th><th>Price</th>
+            ${isOwner ? '<th>Cost</th>' : ''}
+            <th>Stock</th><th>Status</th>
+            ${isOwner ? '<th>Actions</th>' : ''}
+          </tr>
+        </thead>
+        <tbody>
+          ${products.length ? products.map(p => {
+            const status = p.stock === 0 ? '<span class="stock-pill stock-out">Out</span>'
+              : p.stock <= threshold ? '<span class="stock-pill stock-low">Low</span>'
+              : '<span class="stock-pill stock-ok">OK</span>';
+            return `
+              <tr data-row data-name="${esc(p.name.toLowerCase())}">
+                <td style="font-size:1.3rem;">${p.emoji}</td>
+                <td><b>${esc(p.name)}</b></td>
+                <td>${esc(p.category)}</td>
+                <td><b style="color:var(--tomato)">${money(p.price)}</b></td>
+                ${isOwner ? `<td>${money(p.cost)}</td>` : ''}
+                <td>${p.stock} ${esc(p.unit)}</td>
+                <td>${status}</td>
+                ${isOwner ? `
+                  <td>
+                    <button class="btn-icon-sari bi-add" onclick="openRestock(${p.id})" title="Restock"><i class="fa-solid fa-truck-fast"></i></button>
+                    <button class="btn-icon-sari bi-edit" onclick="editProduct(${p.id})" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn-icon-sari bi-del" onclick="deleteProduct(${p.id})" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                  </td>` : ''}
+              </tr>`;
+          }).join("") : `<tr><td colspan="8" style="text-align:center; color:var(--muted);">No products yet.</td></tr>`}
+        </tbody>
+      </table></div>
+    </div>
+
+    ${isOwner ? productModal() + restockModal() : ""}
+  `);
+}
+
+function filterProductRows() {
+  const q = (document.getElementById("prodSearch").value || "").toLowerCase();
+  document.querySelectorAll("#productsTable tbody tr[data-row]").forEach(tr => {
+    tr.style.display = (tr.dataset.name || "").includes(q) ? "" : "none";
+  });
+}
+
+function productModal() {
+  const cats = DB.get("categories");
+  return `
+    <div class="modal fade" id="productModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="prodTitle">Add Product</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form onsubmit="saveProduct(event)">
+              <input type="hidden" id="pId">
+              <input type="text" id="pEmoji" class="form-control" placeholder="Emoji (e.g. 🍜)" maxlength="4" required>
+              <input type="text" id="pName" class="form-control" placeholder="Product Name" required>
+              <select id="pCategory" class="form-select" required>
+                <option value="">-- Category --</option>
+                ${cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}
+              </select>
+              <input type="number" id="pPrice" class="form-control" placeholder="Selling Price (₱)" min="0" step="0.01" required>
+              <input type="number" id="pCost" class="form-control" placeholder="Cost Price (₱)" min="0" step="0.01" required>
+              <input type="number" id="pStock" class="form-control" placeholder="Stock Quantity" min="0" required>
+              <input type="text" id="pUnit" class="form-control" placeholder="Unit (pc, pack, bottle, kg)" required>
+              <button type="submit" class="btn-mango mt-2"><i class="fa-solid fa-save"></i> Save Product</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function restockModal() {
+  return `
+    <div class="modal fade" id="restockModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="fa-solid fa-truck-fast"></i> Restock</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form onsubmit="saveRestock(event)">
+              <input type="hidden" id="rsId">
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Product</label>
+              <input type="text" id="rsProduct" class="form-control" readonly>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Current Stock</label>
+              <input type="text" id="rsCurrent" class="form-control" readonly>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Add Quantity</label>
+              <input type="number" id="rsQty" class="form-control" min="1" required placeholder="e.g. 24">
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Note (supplier / ref)</label>
+              <input type="text" id="rsNote" class="form-control" placeholder="Optional">
+              <button type="submit" class="btn-mango mt-2"><i class="fa-solid fa-plus"></i> Add to Stock</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function openProductForm() {
+  document.getElementById("prodTitle").textContent = "Add Product";
+  document.getElementById("pId").value = "";
+  document.querySelector("#productModal form").reset();
+  new bootstrap.Modal(document.getElementById("productModal")).show();
+}
+
+function editProduct(id) {
+  const p = DB.get("products").find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("prodTitle").textContent = "Edit Product";
+  document.getElementById("pId").value = p.id;
+  document.getElementById("pEmoji").value = p.emoji;
+  document.getElementById("pName").value = p.name;
+  document.getElementById("pCategory").value = p.category;
+  document.getElementById("pPrice").value = p.price;
+  document.getElementById("pCost").value = p.cost;
+  document.getElementById("pStock").value = p.stock;
+  document.getElementById("pUnit").value = p.unit;
+  new bootstrap.Modal(document.getElementById("productModal")).show();
+}
+
+function saveProduct(e) {
+  e.preventDefault();
+  const id = document.getElementById("pId").value;
+  const data = {
+    emoji: document.getElementById("pEmoji").value.trim() || "📦",
+    name: document.getElementById("pName").value.trim(),
+    category: document.getElementById("pCategory").value,
+    price: parseFloat(document.getElementById("pPrice").value),
+    cost: parseFloat(document.getElementById("pCost").value),
+    stock: parseInt(document.getElementById("pStock").value),
+    unit: document.getElementById("pUnit").value.trim()
+  };
+  const products = DB.get("products");
+  if (id) {
+    const i = products.findIndex(x => x.id === parseInt(id));
+    products[i] = Object.assign({}, products[i], data);
+  } else {
+    data.id = Date.now();
+    products.push(data);
+    // Log initial stock
+    if (data.stock > 0) {
+      const u = DB.obj("currentUser");
+      const log = DB.get("stockLog");
+      log.push({
+        id: Date.now() + 1,
+        date: new Date().toLocaleString(),
+        productId: data.id,
+        productName: data.name,
+        qty: data.stock,
+        note: "Initial stock",
+        user: u ? u.name : "System"
+      });
+      DB.set("stockLog", log);
+    }
+  }
+  DB.set("products", products);
+  bootstrap.Modal.getInstance(document.getElementById("productModal")).hide();
+  pageProducts(DB.obj("currentUser"));
+  toast(id ? "Product updated!" : "Product added!");
+  return false;
+}
+
+function deleteProduct(id) {
+  if (!confirm("Delete this product?")) return;
+  DB.set("products", DB.get("products").filter(p => p.id !== id));
+  pageProducts(DB.obj("currentUser"));
+  toast("Product deleted.");
+}
+
+function openRestock(id) {
+  const p = DB.get("products").find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("rsId").value = p.id;
+  document.getElementById("rsProduct").value = p.name;
+  document.getElementById("rsCurrent").value = p.stock + " " + p.unit;
+  document.getElementById("rsQty").value = "";
+  document.getElementById("rsNote").value = "";
+  new bootstrap.Modal(document.getElementById("restockModal")).show();
+}
+
+function saveRestock(e) {
+  e.preventDefault();
+  const id = parseInt(document.getElementById("rsId").value);
+  const qty = parseInt(document.getElementById("rsQty").value);
+  const note = document.getElementById("rsNote").value.trim();
+  if (!qty || qty <= 0) { toast("Quantity must be positive."); return false; }
+
+  const products = DB.get("products");
+  const p = products.find(x => x.id === id);
+  if (!p) return false;
+  p.stock += qty;
+  DB.set("products", products);
+
+  const u = DB.obj("currentUser");
+  const log = DB.get("stockLog");
+  log.push({
+    id: Date.now(),
+    date: new Date().toLocaleString(),
+    productId: p.id,
+    productName: p.name,
+    qty,
+    note: note || "Restock",
+    user: u ? u.name : "System"
+  });
+  DB.set("stockLog", log);
+
+  bootstrap.Modal.getInstance(document.getElementById("restockModal")).hide();
+  pageProducts(u);
+  toast("Restocked +" + qty + " " + p.unit);
+  return false;
+}
+
+/* ============================================================
+   CATEGORIES
+   ============================================================ */
+function pageCategories() {
+  const cats = DB.get("categories");
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-tags"></i> Categories</h2>
+      <p>${cats.length} categor${cats.length !== 1 ? 'ies' : 'y'}</p>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-plus"></i> Add Category</h4>
+      <form onsubmit="addCategory(event)" style="display:flex; gap:8px;">
+        <input type="text" id="catName" class="form-control" placeholder="Category name" style="margin-bottom:0;" required>
+        <button type="submit" class="btn-sari"><i class="fa-solid fa-plus"></i> Add</button>
+      </form>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-list"></i> All Categories</h4>
+      <div class="tbl-scroll"><table class="sari-table">
+        <thead><tr><th>#</th><th>Name</th><th>Products</th><th></th></tr></thead>
+        <tbody>
+          ${cats.length ? cats.map((c, i) => {
+            const count = DB.get("products").filter(p => p.category === c).length;
+            return `<tr>
+              <td>${i + 1}</td>
+              <td><b>${esc(c)}</b></td>
+              <td>${count}</td>
+              <td><button class="btn-icon-sari bi-del" onclick="deleteCategory(${jsStr(c)})"><i class="fa-solid fa-trash"></i></button></td>
+            </tr>`;
+          }).join("") : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">No categories yet.</td></tr>`}
+        </tbody>
+      </table></div>
+    </div>
+  `);
+}
+
+function addCategory(e) {
+  e.preventDefault();
+  const name = document.getElementById("catName").value.trim();
+  const cats = DB.get("categories");
+  if (cats.includes(name)) { toast("Category already exists."); return false; }
+  cats.push(name);
+  DB.set("categories", cats);
+  pageCategories();
+  toast("Category added!");
+  return false;
+}
+
+function deleteCategory(name) {
+  if (!confirm("Delete category '" + name + "'?")) return;
+  DB.set("categories", DB.get("categories").filter(c => c !== name));
+  pageCategories();
+}
+
+/* ============================================================
+   SALES
+   ============================================================ */
+function pageSales(u) {
+  const all = DB.get("sales").slice().sort((a,b) => b.id - a.id);
+  const totalValid = all.filter(s => !s.voided).reduce((s, x) => s + x.total, 0);
+  const voidedCount = all.filter(s => s.voided).length;
+  const isOwner = u.role === "owner";
+
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-receipt"></i> Sales History</h2>
+      <p>${all.length} transaction${all.length !== 1 ? 's' : ''}${voidedCount ? ` (${voidedCount} voided)` : ''} — Net Total: ${money(totalValid)}</p>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-list"></i> All Sales</h4>
+      <div class="filter-bar">
+        <input type="text" id="salesSearch" class="search-input" placeholder="🔍 Search receipt #..." oninput="filterSalesRows()">
+        <select id="salesTypeFilter" class="form-select" style="max-width:160px;" onchange="filterSalesRows()">
+          <option value="all">All</option>
+          <option value="valid">Valid only</option>
+          <option value="voided">Voided only</option>
+        </select>
+      </div>
+      <div class="tbl-scroll"><table class="sari-table" id="salesTable">
+        <thead><tr><th>Receipt #</th><th>Date</th><th>Items</th><th>Cashier</th><th>Type</th><th>Total</th><th></th></tr></thead>
+        <tbody>
+          ${all.length ? all.map(s => `
+            <tr data-row data-receipt="${esc(s.receiptNo.toLowerCase())}" data-voided="${s.voided}" class="${s.voided ? 'voided-row' : ''}">
+              <td><b>${esc(s.receiptNo)}</b> ${s.voided ? '<span class="badge-void">VOID</span>' : ''}</td>
+              <td>${esc(s.date)}</td>
+              <td>${s.items.length}</td>
+              <td>${esc(s.cashier)}</td>
+              <td>${s.type === 'Utang' ? '<span class="stock-pill stock-low">Utang</span>' : '<span class="stock-pill stock-ok">Cash</span>'}</td>
+              <td><b style="color:var(--tomato)">${money(s.total)}</b></td>
+              <td>
+                <button class="btn-icon-sari bi-view" onclick="viewReceipt(${s.id})" title="View"><i class="fa-solid fa-eye"></i></button>
+                ${isOwner && !s.voided ? `<button class="btn-icon-sari bi-void" onclick="voidSale(${s.id})" title="Void"><i class="fa-solid fa-ban"></i></button>` : ''}
+              </td>
+            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No sales yet.</td></tr>`}
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="modal fade" id="receiptViewModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="fa-solid fa-receipt"></i> Receipt</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div id="receiptViewContent"></div>
+            <div style="margin-top:14px;"><button class="btn-sari-outline" style="width:100%;" onclick="printReceiptFrom('receiptViewContent')"><i class="fa-solid fa-print"></i> Print Receipt</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+function filterSalesRows() {
+  const q = (document.getElementById("salesSearch").value || "").toLowerCase();
+  const type = document.getElementById("salesTypeFilter").value;
+  document.querySelectorAll("#salesTable tbody tr[data-row]").forEach(tr => {
+    const receipt = tr.dataset.receipt || "";
+    const voided = tr.dataset.voided === "true";
+    let show = true;
+    if (q && !receipt.includes(q)) show = false;
+    if (type === "valid" && voided) show = false;
+    if (type === "voided" && !voided) show = false;
+    tr.style.display = show ? "" : "none";
+  });
+}
+
+function viewReceipt(saleId) {
+  const sale = DB.get("sales").find(s => s.id === saleId);
+  if (!sale) return;
+  document.getElementById("receiptViewContent").innerHTML = buildReceiptHTML(sale);
+  new bootstrap.Modal(document.getElementById("receiptViewModal")).show();
+}
+
+function voidSale(id) {
+  const sales = DB.get("sales");
+  const idx = sales.findIndex(s => s.id === id);
+  if (idx < 0) return;
+  if (sales[idx].voided) { toast("Sale already voided."); return; }
+  const reason = prompt("Reason for voiding this sale:");
+  if (reason === null) return; // user cancelled
+  const u = DB.obj("currentUser");
+
+  const products = DB.get("products");
+  sales[idx].items.forEach(item => {
+    const p = products.find(x => x.id === item.id);
+    if (p) p.stock += item.qty;
+  });
+  DB.set("products", products);
+
+  sales[idx].voided = true;
+  sales[idx].voidReason = reason || "(no reason given)";
+  sales[idx].voidedAt = new Date().toLocaleString();
+  sales[idx].voidedBy = u ? u.name : "System";
+  DB.set("sales", sales);
+
+  pageSales(u);
+  toast("Sale voided and stock restored.");
+}
+
+/* ============================================================
+   UTANG
+   ============================================================ */
+function pageUtang() {
+  const list = DB.get("utang").slice().sort((a,b) => b.id - a.id);
+  const total = list.filter(x => x.status !== "Paid").reduce((s, x) => s + x.balance, 0);
+  const isOwner = (DB.obj("currentUser") || {}).role === "owner";
+
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-hand-holding-dollar"></i> Utang List</h2>
+      <p>Outstanding balance: ${money(total)}</p>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-list"></i> Customer Credit</h4>
+      <div class="filter-bar">
+        <input type="text" id="utangSearch" class="search-input" placeholder="🔍 Search customer..." oninput="filterUtangRows()">
+      </div>
+      <div class="tbl-scroll"><table class="sari-table" id="utangTable">
+        <thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Amount</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${list.length ? list.map(x => `
+            <tr data-row data-customer="${esc((x.customer || '').toLowerCase())}">
+              <td>${esc(x.date)}</td>
+              <td><b>${esc(x.customer)}</b></td>
+              <td>${x.items.length}</td>
+              <td>${money(x.amount)}</td>
+              <td><b style="color:${x.balance > 0 ? 'var(--tomato)' : 'var(--palay)'}">${money(x.balance)}</b></td>
+              <td>${x.status === "Paid" ? '<span class="stock-pill stock-ok">Paid</span>' : '<span class="stock-pill stock-low">Unpaid</span>'}</td>
+              <td>
+                <button class="btn-icon-sari bi-view" onclick="viewUtangDetail(${x.id})" title="View"><i class="fa-solid fa-eye"></i></button>
+                ${x.status !== "Paid" ? `<button class="btn-icon-sari bi-add" onclick="openUtangPayment(${x.id})" title="Pay"><i class="fa-solid fa-money-bill"></i></button>` : ''}
+                ${isOwner ? `<button class="btn-icon-sari bi-del" onclick="deleteUtang(${x.id})" title="Delete"><i class="fa-solid fa-trash"></i></button>` : ''}
+              </td>
+            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No utang records.</td></tr>`}
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Utang payment modal -->
+    <div class="modal fade" id="utangPayModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="fa-solid fa-money-bill"></i> Record Payment</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form onsubmit="saveUtangPayment(event)">
+              <input type="hidden" id="upId">
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Customer</label>
+              <input type="text" id="upCustomer" class="form-control" readonly>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Remaining Balance</label>
+              <input type="text" id="upBalance" class="form-control" readonly>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Amount to Pay</label>
+              <input type="number" id="upAmount" class="form-control" min="0.01" step="0.01" required>
+              <button type="submit" class="btn-mango mt-2"><i class="fa-solid fa-check"></i> Record Payment</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Utang detail modal -->
+    <div class="modal fade" id="utangDetailModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="fa-solid fa-hand-holding-dollar"></i> Utang Details</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="utangDetailContent"></div>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+function filterUtangRows() {
+  const q = (document.getElementById("utangSearch").value || "").toLowerCase();
+  document.querySelectorAll("#utangTable tbody tr[data-row]").forEach(tr => {
+    tr.style.display = (tr.dataset.customer || "").includes(q) ? "" : "none";
+  });
+}
+
+function openUtangPayment(id) {
+  const x = DB.get("utang").find(u => u.id === id);
+  if (!x) return;
+  if (x.status === "Paid") { toast("Already paid."); return; }
+  document.getElementById("upId").value = x.id;
+  document.getElementById("upCustomer").value = x.customer;
+  document.getElementById("upBalance").value = money(x.balance);
+  const inp = document.getElementById("upAmount");
+  inp.value = x.balance;
+  inp.max = x.balance;
+  new bootstrap.Modal(document.getElementById("utangPayModal")).show();
+}
+
+function saveUtangPayment(e) {
+  e.preventDefault();
+  const id = parseInt(document.getElementById("upId").value);
+  const amt = parseFloat(document.getElementById("upAmount").value);
+  if (!amt || amt <= 0) { toast("Enter a valid amount."); return false; }
+
+  const list = DB.get("utang");
+  const idx = list.findIndex(x => x.id === id);
+  if (idx < 0) return false;
+  const rec = list[idx];
+  if (amt > rec.balance) { toast("Amount exceeds balance."); return false; }
+
+  rec.payments = rec.payments || [];
+  rec.payments.push({
+    date: new Date().toLocaleString(),
+    amount: amt,
+    user: (DB.obj("currentUser") || {}).name || "Unknown"
+  });
+  rec.balance = Math.max(0, rec.balance - amt);
+  if (rec.balance === 0) rec.status = "Paid";
+
+  DB.set("utang", list);
+  bootstrap.Modal.getInstance(document.getElementById("utangPayModal")).hide();
+  pageUtang();
+  toast("Payment of " + money(amt) + " recorded.");
+  return false;
+}
+
+function viewUtangDetail(id) {
+  const x = DB.get("utang").find(u => u.id === id);
+  if (!x) return;
+  const payments = x.payments || [];
+  const itemsHTML = (x.items || []).map(i => `
+    <div class="r-line" style="display:flex; justify-content:space-between; padding:2px 0;">
+      <span>${esc(i.name)} × ${i.qty}</span>
+      <b>${money(i.price * i.qty)}</b>
+    </div>
+  `).join("");
+  const paymentsHTML = payments.length ? payments.map(p => `
+    <div class="r-line" style="display:flex; justify-content:space-between; padding:2px 0; color:var(--palay);">
+      <span>${esc(p.date)} — ${esc(p.user || '')}</span>
+      <b>-${money(p.amount)}</b>
+    </div>
+  `).join("") : '<div style="color:var(--muted); font-size:0.8rem;">No payments yet.</div>';
+
+  document.getElementById("utangDetailContent").innerHTML = `
+    <div class="utang-detail-box">
+      <h6><i class="fa-solid fa-user"></i> ${esc(x.customer)}</h6>
+      <div style="color:var(--muted); font-size:0.78rem;">${esc(x.date)}</div>
+    </div>
+    <div class="utang-detail-box">
+      <h6>Items</h6>
+      ${itemsHTML || '<div style="color:var(--muted); font-size:0.8rem;">No items recorded.</div>'}
+      <hr style="border:none; border-top:1px dashed #d1d5db; margin:8px 0;">
+      <div class="r-line" style="display:flex; justify-content:space-between;">
+        <span><b>Total:</b></span>
+        <b style="color:var(--tomato)">${money(x.amount)}</b>
+      </div>
+    </div>
+    <div class="utang-detail-box">
+      <h6>Payment History</h6>
+      ${paymentsHTML}
+      <hr style="border:none; border-top:1px dashed #d1d5db; margin:8px 0;">
+      <div class="r-line" style="display:flex; justify-content:space-between;">
+        <span><b>Remaining Balance:</b></span>
+        <b style="color:${x.balance > 0 ? 'var(--tomato)' : 'var(--palay)'}">${money(x.balance)}</b>
+      </div>
+      <div style="margin-top:6px;">
+        Status: ${x.status === "Paid" ? '<span class="stock-pill stock-ok">Paid</span>' : '<span class="stock-pill stock-low">Unpaid</span>'}
+      </div>
+    </div>
+  `;
+  new bootstrap.Modal(document.getElementById("utangDetailModal")).show();
+}
+
+function deleteUtang(id) {
+  if (!confirm("Delete this utang record?")) return;
+  DB.set("utang", DB.get("utang").filter(x => x.id !== id));
+  pageUtang();
+}
+
+/* ============================================================
+   REPORTS
+   ============================================================ */
+let reportFrom = "", reportTo = "";
+
+function pageReports() {
+  const sales = activeSales();
+  const products = DB.get("products");
+
+  const fromTs = reportFrom ? new Date(reportFrom + "T00:00:00").getTime() : 0;
+  const toTs = reportTo ? new Date(reportTo + "T23:59:59").getTime() : Infinity;
+  const filtered = sales.filter(s => s.id >= fromTs && s.id <= toTs);
+
+  const byDate = {};
+  filtered.forEach(s => {
+    const d = new Date(s.id).toDateString();
+    if (!byDate[d]) byDate[d] = { date: s.date, count: 0, revenue: 0, items: 0, ts: s.id };
+    byDate[d].count++;
+    byDate[d].revenue += s.total;
+    byDate[d].items += s.items.reduce((sum, i) => sum + i.qty, 0);
+  });
+  const dates = Object.values(byDate).sort((a, b) => b.ts - a.ts);
+
+  const productSales = {};
+  filtered.forEach(s => {
+    s.items.forEach(i => {
+      if (!productSales[i.id]) productSales[i.id] = { name: i.name, emoji: i.emoji, qty: 0, revenue: 0 };
+      productSales[i.id].qty += i.qty;
+      productSales[i.id].revenue += i.qty * i.price;
+    });
+  });
+  const topProducts = Object.values(productSales).sort((a, b) => b.qty - a.qty).slice(0, 10);
+
+  let totalRevenue = 0, totalCost = 0;
+  filtered.forEach(s => {
+    s.items.forEach(i => {
+      totalRevenue += i.qty * i.price;
+      totalCost += i.qty * (i.cost || 0);
+    });
+  });
+  const totalProfit = totalRevenue - totalCost;
+
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-chart-simple"></i> Reports</h2>
+      <p>Sales analytics and business insights${(reportFrom || reportTo) ? ' (filtered)' : ''}</p>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-filter"></i> Filter by Date</h4>
+      <div class="filter-bar">
+        <input type="date" id="reportFrom" class="form-control" value="${esc(reportFrom)}" onchange="applyReportDates()">
+        <input type="date" id="reportTo" class="form-control" value="${esc(reportTo)}" onchange="applyReportDates()">
+        <button class="btn-sari-outline" onclick="clearReportDates()"><i class="fa-solid fa-rotate-left"></i> Clear</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-tile-sari"><i class="fa-solid fa-peso-sign"></i><h3>${money(totalRevenue)}</h3><p>Revenue</p></div>
+      <div class="stat-tile-sari t-green"><i class="fa-solid fa-arrow-trend-up"></i><h3>${money(totalProfit)}</h3><p>Est. Profit</p></div>
+      <div class="stat-tile-sari t-blue"><i class="fa-solid fa-receipt"></i><h3>${filtered.length}</h3><p>Transactions</p></div>
+      <div class="stat-tile-sari t-purple"><i class="fa-solid fa-boxes-stacked"></i><h3>${products.length}</h3><p>Products</p></div>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-calendar-days"></i> Sales by Date</h4>
+      <div class="tbl-scroll"><table class="sari-table">
+        <thead><tr><th>Date</th><th>Transactions</th><th>Items Sold</th><th>Revenue</th></tr></thead>
+        <tbody>
+          ${dates.length ? dates.map(d => `
+            <tr>
+              <td><b>${esc(d.date)}</b></td>
+              <td>${d.count}</td>
+              <td>${d.items}</td>
+              <td><b style="color:var(--tomato)">${money(d.revenue)}</b></td>
+            </tr>`).join("") : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">No sales data in this range.</td></tr>`}
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-trophy"></i> Top Selling Products</h4>
+      <div class="tbl-scroll"><table class="sari-table">
+        <thead><tr><th>#</th><th></th><th>Product</th><th>Qty Sold</th><th>Revenue</th></tr></thead>
+        <tbody>
+          ${topProducts.length ? topProducts.map((p, i) => `
+            <tr>
+              <td><b>${i + 1}</b></td>
+              <td style="font-size:1.3rem;">${p.emoji}</td>
+              <td>${esc(p.name)}</td>
+              <td><b>${p.qty}</b></td>
+              <td><b style="color:var(--tomato)">${money(p.revenue)}</b></td>
+            </tr>`).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">No product sales in this range.</td></tr>`}
+        </tbody>
+      </table></div>
+    </div>
+  `);
+}
+
+function applyReportDates() {
+  reportFrom = document.getElementById("reportFrom").value;
+  reportTo = document.getElementById("reportTo").value;
+  pageReports();
+}
+function clearReportDates() {
+  reportFrom = ""; reportTo = "";
+  pageReports();
+}
+
+/* ============================================================
+   STOCK LOG
+   ============================================================ */
+function pageStockLog() {
+  const log = DB.get("stockLog").slice().sort((a,b) => b.id - a.id);
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-truck-fast"></i> Stock Movement Log</h2>
+      <p>${log.length} entr${log.length !== 1 ? 'ies' : 'y'} recorded</p>
+    </div>
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-list"></i> Restock History</h4>
+      <div class="filter-bar">
+        <input type="text" id="logSearch" class="search-input" placeholder="🔍 Search product or note..." oninput="filterLogRows()">
+      </div>
+      <div class="tbl-scroll"><table class="sari-table" id="logTable">
+        <thead><tr><th>Date</th><th>Product</th><th>Qty Added</th><th>Note</th><th>By</th></tr></thead>
+        <tbody>
+          ${log.length ? log.map(l => `
+            <tr data-row data-name="${esc(((l.productName||'') + ' ' + (l.note||'')).toLowerCase())}">
+              <td>${esc(l.date)}</td>
+              <td><b>${esc(l.productName)}</b></td>
+              <td><span class="stock-pill stock-ok">+${l.qty}</span></td>
+              <td>${esc(l.note || '')}</td>
+              <td>${esc(l.user || '')}</td>
+            </tr>`).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">No stock movements yet.</td></tr>`}
+        </tbody>
+      </table></div>
+    </div>
+  `);
+}
+function filterLogRows() {
+  const q = (document.getElementById("logSearch").value || "").toLowerCase();
+  document.querySelectorAll("#logTable tbody tr[data-row]").forEach(tr => {
+    tr.style.display = (tr.dataset.name || "").includes(q) ? "" : "none";
+  });
+}
+
+/* ============================================================
+   USERS
+   ============================================================ */
+function pageUsers() {
+  const users = DB.get("users");
+  const rows = users.map(u => `
+    <tr>
+      <td><b>${esc(u.name)}</b></td>
+      <td>${esc(u.username)}</td>
+      <td>${u.role === 'owner' ? '<span class="stock-pill stock-ok">Owner</span>' : '<span class="stock-pill stock-low">Cashier</span>'}</td>
+      <td>
+        <button class="btn-icon-sari bi-edit" onclick="editUser(${u.id})" title="Edit"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn-icon-sari bi-del" onclick="deleteUser(${u.id})" ${u.username === 'owner' ? 'disabled style="opacity:0.3"' : ''} title="Delete"><i class="fa-solid fa-trash"></i></button>
+      </td>
+    </tr>`).join("");
+
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-users"></i> Users</h2>
+      <p>System accounts</p>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-user-plus"></i> Add User</h4>
+      <form onsubmit="addUser(event)" style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr auto; gap:8px;">
+        <input type="text" id="newName" class="form-control" placeholder="Full Name" style="margin-bottom:0;" required>
+        <input type="text" id="newUser" class="form-control" placeholder="Username" style="margin-bottom:0;" required>
+        <input type="password" id="newPass" class="form-control" placeholder="Password" style="margin-bottom:0;" required minlength="4">
+        <select id="newRole" class="form-select" style="margin-bottom:0;">
+          <option value="cashier">Cashier</option>
+          <option value="owner">Owner</option>
+        </select>
+        <button type="submit" class="btn-sari"><i class="fa-solid fa-plus"></i></button>
+      </form>
+    </div>
+
+    <div class="card-sari">
+      <h4><i class="fa-solid fa-list"></i> All Users</h4>
+      <div class="tbl-scroll"><table class="sari-table">
+        <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Actions</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>
+
+    <div class="modal fade" id="editUserModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="fa-solid fa-pen"></i> Edit User</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form onsubmit="saveEditUser(event)">
+              <input type="hidden" id="euId">
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Name</label>
+              <input type="text" id="euName" class="form-control" required>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Username</label>
+              <input type="text" id="euUsername" class="form-control" required>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Role</label>
+              <select id="euRole" class="form-select">
+                <option value="cashier">Cashier</option>
+                <option value="owner">Owner</option>
+              </select>
+              <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">New Password (leave blank to keep)</label>
+              <input type="password" id="euPassword" class="form-control" placeholder="Optional" minlength="4">
+              <button type="submit" class="btn-mango mt-2"><i class="fa-solid fa-save"></i> Save Changes</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+function addUser(e) {
+  e.preventDefault();
+  const name = document.getElementById("newName").value.trim();
+  const un = document.getElementById("newUser").value.trim();
+  const pw = document.getElementById("newPass").value;
+  const role = document.getElementById("newRole").value;
+  const users = DB.get("users");
+  if (users.some(x => x.username.toLowerCase() === un.toLowerCase())) { toast("Username taken."); return false; }
+  users.push({ id: Date.now(), role, name, username: un, password: pw });
+  DB.set("users", users);
+  pageUsers();
+  toast("User added!");
+  return false;
+}
+
+function editUser(id) {
+  const user = DB.get("users").find(x => x.id === id);
+  if (!user) return;
+  document.getElementById("euId").value = user.id;
+  document.getElementById("euName").value = user.name;
+  document.getElementById("euUsername").value = user.username;
+  document.getElementById("euPassword").value = "";
+  document.getElementById("euRole").value = user.role;
+  document.getElementById("euRole").disabled = user.username === "owner";
+  new bootstrap.Modal(document.getElementById("editUserModal")).show();
+}
+
+function saveEditUser(e) {
+  e.preventDefault();
+  const id = parseInt(document.getElementById("euId").value);
+  const name = document.getElementById("euName").value.trim();
+  const un = document.getElementById("euUsername").value.trim();
+  const pw = document.getElementById("euPassword").value;
+  const role = document.getElementById("euRole").value;
+  const users = DB.get("users");
+  const idx = users.findIndex(x => x.id === id);
+  if (idx < 0) return false;
+  if (users.some(x => x.id !== id && x.username.toLowerCase() === un.toLowerCase())) {
+    toast("Username taken."); return false;
+  }
+  users[idx].name = name;
+  users[idx].username = un;
+  if (role) users[idx].role = role;
+  if (pw) users[idx].password = pw;
+  DB.set("users", users);
+  bootstrap.Modal.getInstance(document.getElementById("editUserModal")).hide();
+  pageUsers();
+  toast("User updated!");
+  return false;
+}
+
+function deleteUser(id) {
+  if (!confirm("Delete this user?")) return;
+  DB.set("users", DB.get("users").filter(x => x.id !== id));
+  pageUsers();
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+function pageSettings() {
+  const s = DB.obj("settings") || {};
+  setPage(`
+    <div class="page-title-bar fade-in">
+      <h2><i class="fa-solid fa-gear"></i> Settings</h2>
+      <p>Store preferences and data management</p>
+    </div>
+
+    <div class="settings-section">
+      <h5><i class="fa-solid fa-store"></i> Store Information</h5>
+      <form onsubmit="saveSettings(event)">
+        <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Store Name</label>
+        <input type="text" id="setStoreName" class="form-control" value="${esc(s.storeName || 'Sari-Sari Store')}" required>
+        <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Address</label>
+        <input type="text" id="setAddress" class="form-control" value="${esc(s.address || 'Walled City · Jolo, Sulu')}" required>
+        <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Low-Stock Threshold</label>
+        <input type="number" id="setLowStock" class="form-control" value="${s.lowStockThreshold || 5}" min="1" required>
+        <button type="submit" class="btn-mango mt-2"><i class="fa-solid fa-save"></i> Save Settings</button>
+      </form>
+    </div>
+
+    <div class="settings-section">
+      <h5><i class="fa-solid fa-key"></i> Change My Password</h5>
+      <form onsubmit="changeOwnPassword(event)">
+        <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Current Password</label>
+        <input type="password" id="cpCurrent" class="form-control" required>
+        <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">New Password</label>
+        <input type="password" id="cpNew" class="form-control" minlength="4" required>
+        <label style="font-weight:700; color:var(--nipa-dark); font-size:0.85rem;">Confirm New Password</label>
+        <input type="password" id="cpConfirm" class="form-control" minlength="4" required>
+        <button type="submit" class="btn-mango mt-2"><i class="fa-solid fa-shield-halved"></i> Change Password</button>
+      </form>
+    </div>
+
+    <div class="settings-section">
+      <h5><i class="fa-solid fa-database"></i> Backup & Restore</h5>
+      <p style="color:var(--muted); font-size:0.82rem;">Export a JSON backup of all your data, or restore from a previous backup.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-sari-outline" onclick="exportData()"><i class="fa-solid fa-download"></i> Export Backup</button>
+        <label class="btn-sari-outline" style="cursor:pointer; margin:0;">
+          <i class="fa-solid fa-upload"></i> Import Backup
+          <input type="file" accept="application/json,.json" style="display:none;" onchange="importData(event)">
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-section danger-zone">
+      <h5 style="color:var(--tomato);"><i class="fa-solid fa-triangle-exclamation"></i> Danger Zone</h5>
+      <p style="color:var(--muted); font-size:0.82rem;">Irreversibly delete all products, sales, utang, and stock logs. Users and settings are kept.</p>
+      <button class="btn-sari" style="background:linear-gradient(135deg,#dc2626,#991b1b);" onclick="clearAllData()">
+        <i class="fa-solid fa-trash"></i> Clear All Business Data
+      </button>
+    </div>
+  `);
+}
+
+function saveSettings(e) {
+  e.preventDefault();
+  const s = DB.obj("settings") || {};
+  s.storeName = document.getElementById("setStoreName").value.trim();
+  s.address = document.getElementById("setAddress").value.trim();
+  s.lowStockThreshold = parseInt(document.getElementById("setLowStock").value) || 5;
+  DB.set("settings", s);
+  toast("Settings saved!");
+  pageSettings();
+  return false;
+}
+
+function changeOwnPassword(e) {
+  e.preventDefault();
+  const u = DB.obj("currentUser");
+  if (!u) return false;
+  const cur = document.getElementById("cpCurrent").value;
+  const nw = document.getElementById("cpNew").value;
+  const cf = document.getElementById("cpConfirm").value;
+  if (cur !== u.password) { toast("Current password is incorrect."); return false; }
+  if (nw.length < 4) { toast("New password must be at least 4 characters."); return false; }
+  if (nw !== cf) { toast("Passwords do not match."); return false; }
+
+  const users = DB.get("users");
+  const idx = users.findIndex(x => x.id === u.id);
+  if (idx >= 0) {
+    users[idx].password = nw;
+    DB.set("users", users);
+    u.password = nw;
+    localStorage.setItem("currentUser", JSON.stringify(u));
+    toast("Password changed!");
+    e.target.reset();
+  }
+  return false;
+}
+
+function exportData() {
+  const data = {
+    users: DB.get("users"),
+    products: DB.get("products"),
+    categories: DB.get("categories"),
+    sales: DB.get("sales"),
+    utang: DB.get("utang"),
+    stockLog: DB.get("stockLog"),
+    settings: DB.obj("settings"),
+    exportedAt: new Date().toISOString(),
+    version: 2
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `sari-backup-${Date.now()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("Backup downloaded.");
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  if (!confirm("This will REPLACE all current data with the backup. Continue?")) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      const keys = ["users", "products", "categories", "sales", "utang", "stockLog", "settings"];
+      keys.forEach(k => {
+        if (data[k] === undefined) return;
+        localStorage.setItem(k, JSON.stringify(data[k]));
+      });
+      alert("Backup restored successfully. Reloading...");
+      location.reload();
+    } catch (err) {
+      alert("Invalid backup file: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function clearAllData() {
+  if (!confirm("This will DELETE all products, sales, utang, and stock logs. Continue?")) return;
+  if (!confirm("Are you absolutely sure? This cannot be undone.")) return;
+  DB.set("products", []);
+  DB.set("sales", []);
+  DB.set("utang", []);
+  DB.set("stockLog", []);
+  DB.set("cart", []);
+  toast("All business data cleared.");
+  pageSettings();
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+window.addEventListener("DOMContentLoaded", () => {
+  const u = DB.obj("currentUser");
+  if (u) enterApp();
+});
+</script>
+</body>
+</html>
